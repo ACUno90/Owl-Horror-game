@@ -22,6 +22,7 @@ public class Monster : MonoBehaviour, IDamage
     [SerializeField] float SightRange;
     bool isinSight;
 
+    bool isAlive;
     HidiingSpots hidingSpot;
 
     // Hiding spot targeting
