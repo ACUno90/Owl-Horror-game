@@ -1,16 +1,22 @@
+using Unity.Multiplayer.Center.Common;
 using UnityEngine;
 
-public class NewMonoBehaviourScript : MonoBehaviour
-{
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+[CreateAssetMenu( menuName = "Dialogue")]
+public class DialougeData : ScriptableObject
+{
+    public string characterName;
+    [TextArea] public string[] dialogueLines;
+    public Choice[] choices;
 }
+[System.Serializable]
+public class Choice
+{
+    public string Text;
+    public DialougeData next;
+
+
+}
+
+
+

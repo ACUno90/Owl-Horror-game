@@ -11,6 +11,8 @@ public class MonsterSpawnSystem : MonoBehaviour
 
     [SerializeField]
     private float spawnInterval = 5f;
+    public float SpawnRangeX = 5f;
+    public float SpawnRangeZ = 6f;
 
     void Start()
     {
@@ -21,7 +23,7 @@ public class MonsterSpawnSystem : MonoBehaviour
     private IEnumerator SpawnMonster(GameObject monster)
     {
         yield return new WaitForSeconds(spawnInterval);
-        GameObject newMonster = Instantiate(monster, new Vector3(Random.Range(-5f, 5), 0, Random.Range(-6f, 6)), Quaternion.identity);
+        GameObject newMonster = Instantiate(monster, new Vector3(Random.Range(-SpawnRangeX, SpawnRangeX), 0, Random.Range(-SpawnRangeZ, SpawnRangeZ)), Quaternion.identity);
         StartCoroutine(SpawnMonster(monster));
     }
 }

@@ -118,6 +118,7 @@ public class Player : MonoBehaviour, IDamage, IHealth
         var origin = transform.position + groundCastOffset;
         isGrounded = Physics.SphereCast(origin, groundCastRadius, Vector3.down, out RaycastHit hitInfo, groundCastDistance, groundLayer);
 
+        // Check if the player is grounded and reset movment values if they are not moving
         if (isGrounded)
         {
             PlayerVal = Vector3.zero;
@@ -182,8 +183,8 @@ public class Player : MonoBehaviour, IDamage, IHealth
         }
         IsPlayingStop = false;
     }
-
-      public void TakeHealth(int healAmount)
+    //heals player by a certain amount
+    public void TakeHealth(int healAmount)
     {
         health += healAmount;
         //PlayerAUD.PlayOneShot(AUDPlayerHeal[Random.Range(0, AUDPlayerHeal.Length)], AUDPlayerVol);
@@ -210,7 +211,7 @@ public class Player : MonoBehaviour, IDamage, IHealth
             speed = CrouchSpeed;
              IsCrouching = true;
     }
-
+    // restore the player's height and camera position to the original values
     public void UnCrounch()
     {
         playerCameraTransform.localPosition = InitialCameraPosition;
@@ -221,7 +222,7 @@ public class Player : MonoBehaviour, IDamage, IHealth
             IsCrouching = false;
    
     }
-
+    // easy way to toggle crouching on and off
     private void ToggleCrounch()
     {
         if(IsCrouching == true)
@@ -234,7 +235,7 @@ public class Player : MonoBehaviour, IDamage, IHealth
         }
     }
 
-
+    // easy way to toggle weapon on and off
     private void ToggleWeapon()
     {
         if (IsEquipped == true)
@@ -246,13 +247,13 @@ public class Player : MonoBehaviour, IDamage, IHealth
             ShowWeapon();
         }
     }
-
+    // sets weapon to false to hide and unequip gun on hand 
     public void HideWeapon()
     {
         PlayerGun.SetActive(false);
         IsEquipped = false;
     }
-
+    // sets weapon to true to show and equip the gun on hand 
     public void ShowWeapon()
     {
         PlayerGun.SetActive(true);

@@ -28,6 +28,7 @@ public class PlayerCamera : MonoBehaviour
     {
         float mouseY = Input.GetAxis("Mouse Y") * CSensitivity * Time.deltaTime;
         float mouseX = Input.GetAxis("Mouse X") * CSensitivity * Time.deltaTime;
+        // if the inverY boolean is false, add the mouseY value to the roll variable, otherwise add the mouseX value to the roll variable
         if (!inverY) { 
            roll += mouseY;
           

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39fa0feb65f954445a1d8b69d724b602, type: 3}
+  m_Name: TestDialouge
+  m_EditorClassIdentifier: Assembly-CSharp::DialougeData
+  characterName: Bro
+  dialogueLines:
+  - Hello,Can i get 5 bucks?
+  choices:
+  - Text: No
+    next: {fileID: 11400000, guid: e25553b2bc6089d428a39f154dd96c9b, type: 2}
+  - Text: Sure Idc
+    next: {fileID: 11400000, guid: b5f68c55d377e1f48a7cb60fe42e2be1, type: 2}

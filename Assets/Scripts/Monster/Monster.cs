@@ -90,7 +90,7 @@ public class Monster : MonoBehaviour, IDamage
             hidingSearchTimer = hidingSearchInterval;
             SearchHidingPlaces();
         }
-
+        // not in sight, patrol; if in sight, chase
         if (!isinSight)
         {
             Patroling();
@@ -143,10 +143,11 @@ public class Monster : MonoBehaviour, IDamage
     {
         // set the destination of the monster to the player's position
         agent.SetDestination(player.position);
-    }   
-
+    }
+    //Monster takes damage and makes a sound if it dies and gets hurt and update game goal 
     public void TakeDamage(int damage)
     {
+        
         HP -= damage;
          MonsterAUD.PlayOneShot(AUDMonsterHurt, AUDMonsterVol); 
         if (HP <= 0)
